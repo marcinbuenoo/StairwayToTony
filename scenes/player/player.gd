@@ -11,12 +11,13 @@ func _physics_process(delta):
 	# Peso de movimentação
 	if direction !=0:
 		velocity.x = move_toward(velocity.x, speed * direction, acceleration * delta)
+		$Node2D/AnimatedSprite2D.flip_h = direction < 0
+		$Node2D/AnimatedSprite2D.play("walk")
 	else:
 		velocity.x = move_toward(velocity.x, 0, friction * delta)
-	
+		$Node2D/AnimatedSprite2D.play("stop")
 	# Gravidade básica
 	if not is_on_floor():
 		velocity.y += gravity * delta
 	
 	move_and_slide()
-	
