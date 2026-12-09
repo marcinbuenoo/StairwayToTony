@@ -1,10 +1,14 @@
 extends CharacterBody2D
 
-@export var gravity = 900
 @export var speed = 100
 @export var acceleration = 800
 @export var friction = 1000
-@export var jump_velocity = -300
+
+@export var jump_height = 48.0
+@export var time_to_apex = 0.35
+
+@onready var gravity = 2 * jump_height / (time_to_apex * time_to_apex)
+@onready var jump_velocity = -2 * jump_height / time_to_apex
 
 func _physics_process(delta):
 	var direction = Input.get_axis("move_left","move_right")
