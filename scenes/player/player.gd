@@ -2,12 +2,19 @@ extends CharacterBody2D
 
 @export var gravity = 900
 @export var speed = 100
+@export var acceleration = 800
+@export var friction = 1000
 
 func _physics_process(delta):
 	var direction = Input.get_axis("move_left","move_right")
 	
-	velocity.x = speed * direction
+	# Peso de movimentação
+	if direction !=0:
+		velocity.x = move_toward(velocity.x, speed * direction, acceleration * delta)
+	else:
+		velocity.x = move_toward(velocity.x, 0, friction * delta)
 	
+	# Gravidade básica
 	if not is_on_floor():
 		velocity.y += gravity * delta
 	
