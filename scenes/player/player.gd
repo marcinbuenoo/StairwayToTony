@@ -6,6 +6,8 @@ extends CharacterBody2D
 @export var jump_height = 48.0
 @export var time_to_apex = 0.35
 @export var jump_cut = 0.5
+@export var coyote_time = 0.1
+var coyote_timer = 0.0
 
 # O @onready calcula o valor depois que a cena carrega e os números do Inspetor já estão aplicados.
 @onready var gravity = 2 * jump_height / (time_to_apex * time_to_apex)
@@ -23,8 +25,13 @@ func _physics_process(delta):
 		velocity.x = move_toward(velocity.x, 0, friction * delta)
 		$Node2D/AnimatedSprite2D.play("stop")
 		
+	if is_on_floor():
+		coyote_timer = coyote_time
+	else:
+		coyote_timer -= delta
+		
 	# Configuração do pulo
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if Input.is_action_just_pressed("jump") and coyote_timer > 0:
 		velocity.y = jump_velocity
 		
 	# Configuração do pulo caso player solte antes
