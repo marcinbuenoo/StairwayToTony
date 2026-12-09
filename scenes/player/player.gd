@@ -3,18 +3,19 @@ extends CharacterBody2D
 @export var speed = 100
 @export var acceleration = 800
 @export var friction = 1000
-
 @export var jump_height = 48.0
 @export var time_to_apex = 0.35
+@export var jump_cut = 0.5
 
+# O @onready calcula o valor depois que a cena carrega e os números do Inspetor já estão aplicados.
 @onready var gravity = 2 * jump_height / (time_to_apex * time_to_apex)
 @onready var jump_velocity = -2 * jump_height / time_to_apex
 
 func _physics_process(delta):
 	var direction = Input.get_axis("move_left","move_right")
 	
-	# Peso de movimentação
-	if direction !=0:
+	# Peso de movimentação e animação
+	if direction != 0:
 		velocity.x = move_toward(velocity.x, speed * direction, acceleration * delta)
 		$Node2D/AnimatedSprite2D.flip_h = direction < 0
 		$Node2D/AnimatedSprite2D.play("walk")
@@ -22,8 +23,14 @@ func _physics_process(delta):
 		velocity.x = move_toward(velocity.x, 0, friction * delta)
 		$Node2D/AnimatedSprite2D.play("stop")
 		
+	# Configuração do pulo
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
+		
+	# Configuração do pulo caso player solte antes
+	if Input.is_action_just_released("jump") and velocity.y < 0:
+		velocity.y *= jump_cut
+		 
 	# Gravidade básica
 	if not is_on_floor():
 		velocity.y += gravity * delta
