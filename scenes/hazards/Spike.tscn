@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bhtroeq8u7c3n"]
+
+[ext_resource type="Script" uid="uid://bywpsrn7w24mt" path="res://scenes/hazards/spike.gd" id="1_dgvl7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(12, 6)
+
+[node name="Spike" type="Area2D" unique_id=1812293923]
+script = ExtResource("1_dgvl7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2144403970]
+offset_right = 16.0
+offset_bottom = 8.0
+color = Color(0.95686275, 0.078431375, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1504807846]
+position = Vector2(8, 4)
+shape = SubResource("RectangleShape2D_g4v7s")
