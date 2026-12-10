@@ -6,6 +6,7 @@ extends CharacterBody2D
 @export var jump_height = 48.0
 @export var time_to_apex = 0.35
 @export var jump_cut = 0.5
+@export var fall_multiplier = 1.5
 
 @export var jump_buffer_time = 0.1
 var jump_buffer_timer = 0.0
@@ -35,6 +36,7 @@ func _physics_process(delta):
 	else:
 		coyote_timer -= delta
 		
+	# Jump Buffer
 	if Input.is_action_just_pressed("jump"):
 		jump_buffer_timer = jump_buffer_time
 	else:
@@ -50,8 +52,11 @@ func _physics_process(delta):
 	if Input.is_action_just_released("jump") and velocity.y < 0:
 		velocity.y *= jump_cut
 		 
-	# Gravidade básica
+	# Gravidade básica + fall multiplier para queda
 	if not is_on_floor():
-		velocity.y += gravity * delta
+		if velocity.y > 0:
+			velocity.y += gravity * fall_multiplier * delta
+		else:
+			velocity.y += gravity * delta
 	
 	move_and_slide()
