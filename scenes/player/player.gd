@@ -70,7 +70,7 @@ func _physics_process(delta):
 			sprite.play("jump")
 		else:
 			sprite.play("fall")
-	elif direction !=0:
+	elif direction !=0	:
 		sprite.play("walk")
 	else: 
 		sprite.play("stop")
