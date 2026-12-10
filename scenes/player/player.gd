@@ -6,6 +6,10 @@ extends CharacterBody2D
 @export var jump_height = 48.0
 @export var time_to_apex = 0.35
 @export var jump_cut = 0.5
+
+@export var jump_buffer_time = 0.1
+var jump_buffer_timer = 0.0
+
 @export var coyote_time = 0.1
 var coyote_timer = 0.0
 
@@ -25,15 +29,22 @@ func _physics_process(delta):
 		velocity.x = move_toward(velocity.x, 0, friction * delta)
 		$Node2D/AnimatedSprite2D.play("stop")
 		
+	# Coyote Time
 	if is_on_floor():
 		coyote_timer = coyote_time
 	else:
 		coyote_timer -= delta
 		
+	if Input.is_action_just_pressed("jump"):
+		jump_buffer_timer = jump_buffer_time
+	else:
+		jump_buffer_timer -= delta
+		
 	# Configuração do pulo
-	if Input.is_action_just_pressed("jump") and coyote_timer > 0:
+	if jump_buffer_timer > 0 and coyote_timer > 0:
 		velocity.y = jump_velocity
 		coyote_timer = 0
+		jump_buffer_timer = 0
 		
 	# Configuração do pulo caso player solte antes
 	if Input.is_action_just_released("jump") and velocity.y < 0:
