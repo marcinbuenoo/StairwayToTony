@@ -18,6 +18,7 @@ var coyote_timer = 0.0
 # O @onready calcula o valor depois que a cena carrega e os números do Inspetor já estão aplicados.
 @onready var gravity = 2 * jump_height / (time_to_apex * time_to_apex)
 @onready var jump_velocity = -2 * jump_height / time_to_apex
+@onready var sprite = $Node2D/AnimatedSprite2D
 
 func _ready():
 	spawn_position = Vector2(global_position)
@@ -31,11 +32,9 @@ func _physics_process(delta):
 	# Peso de movimentação e animação
 	if direction != 0:
 		velocity.x = move_toward(velocity.x, speed * direction, acceleration * delta)
-		$Node2D/AnimatedSprite2D.flip_h = direction < 0
-		$Node2D/AnimatedSprite2D.play("walk")
+		sprite.flip_h = direction < 0
 	else:
 		velocity.x = move_toward(velocity.x, 0, friction * delta)
-		$Node2D/AnimatedSprite2D.play("stop")
 		
 	# Coyote Time
 	if is_on_floor():
@@ -66,14 +65,26 @@ func _physics_process(delta):
 		else:
 			velocity.y += gravity * delta
 	
+	if not is_on_floor():
+		if velocity.y < 0:
+			sprite.play("jump")
+		else:
+			sprite.play("fall")
+	elif direction !=0:
+		sprite.play("walk")
+	else: 
+		sprite.play("stop")
+	
 	move_and_slide()
 
+# Função para morrer
 func die():
 	global_position = spawn_position
 	velocity = Vector2.ZERO
 	coyote_timer = 0
 	jump_buffer_timer = 0
-	$Node2D/AnimatedSprite2D.flip_h = false
+	sprite.flip_h = false
 	
+# Função de checkpoint
 func set_checkpoint(new_position):
 	spawn_position = new_position

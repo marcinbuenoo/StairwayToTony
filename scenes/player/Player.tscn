@@ -9,6 +9,22 @@
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("4_c3xxp")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_tpg5x")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("2_524rm")
 }],
 "loop": 1,
@@ -43,7 +59,7 @@ script = ExtResource("1_83hs8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=1821098767]
 sprite_frames = SubResource("SpriteFrames_5fe0u")
-animation = &"walk"
+animation = &"fall"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1110654690]
 position = Vector2(0.5, 5)
