@@ -34,7 +34,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g3uv6"]
-size = Vector2(24, 22)
+size = Vector2(25, 22)
 
 [node name="player" type="CharacterBody2D" unique_id=274505616]
 script = ExtResource("1_83hs8")
@@ -46,7 +46,7 @@ sprite_frames = SubResource("SpriteFrames_5fe0u")
 animation = &"walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1110654690]
-position = Vector2(1, 5)
+position = Vector2(0.5, 5)
 shape = SubResource("RectangleShape2D_g3uv6")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=278743252]

@@ -7,6 +7,7 @@ extends CharacterBody2D
 @export var time_to_apex = 0.35
 @export var jump_cut = 0.5
 @export var fall_multiplier = 1.5
+var spawn_position = Vector2.ZERO
 
 @export var jump_buffer_time = 0.1
 var jump_buffer_timer = 0.0
@@ -18,8 +19,14 @@ var coyote_timer = 0.0
 @onready var gravity = 2 * jump_height / (time_to_apex * time_to_apex)
 @onready var jump_velocity = -2 * jump_height / time_to_apex
 
+func _ready():
+	spawn_position = Vector2(global_position)
+
 func _physics_process(delta):
 	var direction = Input.get_axis("move_left","move_right")
+	
+	if Input.is_action_just_pressed("restart"):
+		die()
 	
 	# Peso de movimentação e animação
 	if direction != 0:
@@ -60,3 +67,11 @@ func _physics_process(delta):
 			velocity.y += gravity * delta
 	
 	move_and_slide()
+
+func die():
+	global_position = spawn_position
+	velocity = Vector2.ZERO
+	coyote_timer = 0
+	jump_buffer_timer = 0
+	$Node2D/AnimatedSprite2D.flip_h = false
+	
