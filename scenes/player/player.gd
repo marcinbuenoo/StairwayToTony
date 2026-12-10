@@ -33,6 +33,7 @@ func _physics_process(delta):
 	# Configuração do pulo
 	if Input.is_action_just_pressed("jump") and coyote_timer > 0:
 		velocity.y = jump_velocity
+		coyote_timer = 0
 		
 	# Configuração do pulo caso player solte antes
 	if Input.is_action_just_released("jump") and velocity.y < 0:
