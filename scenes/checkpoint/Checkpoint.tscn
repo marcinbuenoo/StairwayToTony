@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://crpemjmxxy4dm"]
+
+[ext_resource type="Script" uid="uid://dtkv7ojpsudma" path="res://scenes/checkpoint/checkpoint.gd" id="1_yd0ay"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(8, 32)
+
+[node name="Checkpoint" type="Area2D" unique_id=2010012595]
+script = ExtResource("1_yd0ay")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1607261745]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 4.0
+offset_bottom = 16.0
+color = Color(0, 1, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=751161085]
+shape = SubResource("RectangleShape2D_g4v7s")

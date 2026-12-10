@@ -75,3 +75,5 @@ func die():
 	jump_buffer_timer = 0
 	$Node2D/AnimatedSprite2D.flip_h = false
 	
+func set_checkpoint(new_position):
+	spawn_position = new_position

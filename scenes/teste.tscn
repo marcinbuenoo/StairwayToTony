@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dh6lqaiuwyi2u" path="res://scenes/player/Player.tscn" id="1_kta4m"]
 [ext_resource type="Texture2D" uid="uid://3j4ctsljykx2" path="res://assets/sprites/floors/tileset01.png" id="2_2gqm3"]
 [ext_resource type="PackedScene" uid="uid://bhtroeq8u7c3n" path="res://scenes/hazards/Spike.tscn" id="3_3r2dd"]
+[ext_resource type="PackedScene" uid="uid://crpemjmxxy4dm" path="res://scenes/checkpoint/Checkpoint.tscn" id="4_dp01m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3r2dd"]
 texture = ExtResource("2_2gqm3")
@@ -79,3 +80,6 @@ position = Vector2(240, 24)
 
 [node name="Spike4" parent="." unique_id=516108501 instance=ExtResource("3_3r2dd")]
 position = Vector2(256, 24)
+
+[node name="Checkpoint" parent="." unique_id=2010012595 instance=ExtResource("4_dp01m")]
+position = Vector2(371, -64)
