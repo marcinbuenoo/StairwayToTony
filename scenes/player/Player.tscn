@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://sqgd4xqua56s" path="res://scenes/player/player.gd" id="1_83hs8"]
 [ext_resource type="Texture2D" uid="uid://crnhbdvi7nup1" path="res://assets/sprites/player/tony01.png" id="2_524rm"]
+[ext_resource type="Texture2D" uid="uid://qjipsm805238" path="res://assets/sprites/player/tony_fall.png" id="2_c3xxp"]
 [ext_resource type="Texture2D" uid="uid://uw5sj516ukv" path="res://assets/sprites/player/tony_jump.png" id="3_c3xxp"]
 [ext_resource type="Texture2D" uid="uid://dm6rrngrgijqe" path="res://assets/sprites/player/tony02.png" id="3_tpg5x"]
 [ext_resource type="Texture2D" uid="uid://i3djwhhbq8vc" path="res://assets/sprites/player/tony03.png" id="4_c3xxp"]
@@ -10,7 +11,7 @@
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_c3xxp")
+"texture": ExtResource("2_c3xxp")
 }],
 "loop": 1,
 "name": &"fall",
@@ -60,7 +61,7 @@ script = ExtResource("1_83hs8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=1821098767]
 sprite_frames = SubResource("SpriteFrames_5fe0u")
-animation = &"jump"
+animation = &"fall"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1110654690]
 position = Vector2(0.5, 5)
