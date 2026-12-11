@@ -11,11 +11,20 @@ extends CharacterBody2D
 @export var fall_multiplier = 1.5
 var spawn_position = Vector2.ZERO
 
+# Variáveis do Jump Buffer
 @export var jump_buffer_time = 0.1
 var jump_buffer_timer = 0.0
 
+# Variáveis do Coyote Time
 @export var coyote_time = 0.1
 var coyote_timer = 0.0
+
+# Variáveis do Dash
+@export var dash_speed = 300
+@export var dash_time = 0.15
+var dash_direction = 0
+var dash_timer = 0.0
+var can_dash = true
 
 # O @onready calcula o valor depois que a cena carrega e os números do Inspetor já estão aplicados.
 @onready var gravity = 2 * jump_height / (time_to_apex * time_to_apex)
@@ -32,20 +41,37 @@ func _physics_process(delta):
 	if Input.is_action_pressed("run"):
 		current_speed = run_speed
 		
+	if Input.is_action_just_pressed("restart"):
+		die()
+
+	if Input.is_action_just_pressed("dash") and can_dash and dash_timer <= 0:
+		can_dash = false
+		dash_timer = dash_time 
+		dash_direction = direction
+		if dash_direction == 0:
+			dash_direction = -1 if sprite.flip_h else 1
+		
+	if dash_timer > 0:
+		dash_timer -= delta
+		velocity.x = dash_direction * dash_speed
+		velocity.y = 0
+		move_and_slide()
+		return
+		
 	var current_friction = friction
 	if not is_on_floor():
 		current_friction = air_friction
-	
-	if Input.is_action_just_pressed("restart"):
-		die()
-	
+
 	# Peso de movimentação e animação
 	if direction != 0:
 		velocity.x = move_toward(velocity.x, current_speed * direction, acceleration * delta)
 		sprite.flip_h = direction < 0
 	else:
 		velocity.x = move_toward(velocity.x, 0, current_friction * delta)
-		
+
+	if is_on_floor():
+		can_dash = true
+
 	# Coyote Time
 	if is_on_floor():
 		coyote_timer = coyote_time
@@ -94,6 +120,8 @@ func die():
 	coyote_timer = 0
 	jump_buffer_timer = 0
 	sprite.flip_h = false
+	dash_timer = 0
+	can_dash = true
 	
 # Função de checkpoint
 func set_checkpoint(new_position):
