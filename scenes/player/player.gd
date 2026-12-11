@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @export var speed = 100
+@export var run_speed = 160
 @export var acceleration = 800
 @export var friction = 1000
 @export var jump_height = 48.0
@@ -26,12 +27,16 @@ func _ready():
 func _physics_process(delta):
 	var direction = Input.get_axis("move_left","move_right")
 	
+	var current_speed = speed
+	if Input.is_action_pressed("run"):
+		current_speed = run_speed
+	
 	if Input.is_action_just_pressed("restart"):
 		die()
 	
 	# Peso de movimentação e animação
 	if direction != 0:
-		velocity.x = move_toward(velocity.x, speed * direction, acceleration * delta)
+		velocity.x = move_toward(velocity.x, current_speed * direction, acceleration * delta)
 		sprite.flip_h = direction < 0
 	else:
 		velocity.x = move_toward(velocity.x, 0, friction * delta)
