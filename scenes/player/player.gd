@@ -26,6 +26,11 @@ var dash_direction = 0
 var dash_timer = 0.0
 var can_dash = true
 
+# Variáveis do Wall Jump
+@export var wall_jump_push = 150
+@export var wall_jump_lock_time = 0.15
+var wall_jump_lock = 0.0
+
 # O @onready calcula o valor depois que a cena carrega e os números do Inspetor já estão aplicados.
 @onready var gravity = 2 * jump_height / (time_to_apex * time_to_apex)
 @onready var jump_velocity = -2 * jump_height / time_to_apex
@@ -61,9 +66,11 @@ func _physics_process(delta):
 	var current_friction = friction
 	if not is_on_floor():
 		current_friction = air_friction
-
+		
 	# Peso de movimentação e animação
-	if direction != 0:
+	if wall_jump_lock > 0:
+		wall_jump_lock -= delta
+	elif direction != 0:
 		velocity.x = move_toward(velocity.x, current_speed * direction, acceleration * delta)
 		sprite.flip_h = direction < 0
 	else:
@@ -93,6 +100,12 @@ func _physics_process(delta):
 	# Configuração do pulo caso player solte antes
 	if Input.is_action_just_released("jump") and velocity.y < 0:
 		velocity.y *= jump_cut
+	
+	# Configuração do Wall Jump
+	if Input.is_action_just_pressed("jump") and not is_on_floor() and is_on_wall():
+		velocity.y = jump_velocity
+		velocity.x = get_wall_normal().x * wall_jump_push
+		wall_jump_lock = wall_jump_lock_time
 		 
 	# Gravidade básica + fall multiplier para queda
 	if not is_on_floor():
@@ -122,6 +135,7 @@ func die():
 	sprite.flip_h = false
 	dash_timer = 0
 	can_dash = true
+	wall_jump_lock = 0
 	
 # Função de checkpoint
 func set_checkpoint(new_position):
