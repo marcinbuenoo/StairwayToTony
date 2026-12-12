@@ -63,9 +63,11 @@ func _physics_process(delta):
 
 # Começa e executa o dash. Devolve true enquanto o dash estiver em andamento.
 func handle_dash(direction, delta):
-	if Input.is_action_just_pressed("dash") and can_dash and dash_timer <= 0:
+	if Input.is_action_just_pressed("dash") and can_dash and dash_timer <= 0 and not is_on_floor():
 		can_dash = false
 		dash_timer = dash_time
+		coyote_timer = 0
+		wall_jump_lock = 0
 		dash_direction = direction
 		if dash_direction == 0:
 			dash_direction = -1 if sprite.flip_h else 1
