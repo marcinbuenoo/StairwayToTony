@@ -50,6 +50,8 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("restart"):
 		die()
 
+	update_jump_buffer(delta)
+
 	# Durante o dash, o resto da física não roda.
 	if handle_dash(direction, delta):
 		return
@@ -107,6 +109,7 @@ func update_timers(delta):
 	else:
 		coyote_timer -= delta
 
+func update_jump_buffer(delta):
 	if Input.is_action_just_pressed("jump"):
 		jump_buffer_timer = jump_buffer_time
 	else:
@@ -123,10 +126,11 @@ func handle_jump():
 	if Input.is_action_just_released("jump") and velocity.y < 0:
 		velocity.y *= jump_cut
 
-	if Input.is_action_just_pressed("jump") and not is_on_floor() and is_on_wall():
+	if jump_buffer_timer > 0 and not is_on_floor() and is_on_wall():
 		velocity.y = jump_velocity
 		velocity.x = get_wall_normal().x * wall_jump_push
 		wall_jump_lock = wall_jump_lock_time
+		jump_buffer_timer = 0
 
 # Gravidade básica + fall multiplier na queda
 func apply_gravity(delta):
