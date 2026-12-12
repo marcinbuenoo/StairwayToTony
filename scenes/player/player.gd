@@ -1,15 +1,17 @@
 extends CharacterBody2D
 
+# Movimento
 @export var speed = 100
 @export var run_speed = 160
 @export var acceleration = 800
 @export var friction = 1000
 @export var air_friction = 300
+
+# Pulo e queda
 @export var jump_height = 48.0
 @export var time_to_apex = 0.35
 @export var jump_cut = 0.5
 @export var fall_multiplier = 1.5
-var spawn_position = Vector2.ZERO
 
 # Variáveis do Jump Buffer
 @export var jump_buffer_time = 0.1
@@ -31,43 +33,62 @@ var can_dash = true
 @export var wall_jump_lock_time = 0.15
 var wall_jump_lock = 0.0
 
+# Posição de retorno ao morrer
+var spawn_position = Vector2.ZERO
+
 # O @onready calcula o valor depois que a cena carrega e os números do Inspetor já estão aplicados.
 @onready var gravity = 2 * jump_height / (time_to_apex * time_to_apex)
 @onready var jump_velocity = -2 * jump_height / time_to_apex
 @onready var sprite = $Node2D/AnimatedSprite2D
 
 func _ready():
-	spawn_position = Vector2(global_position)
+	spawn_position = global_position
 
 func _physics_process(delta):
-	var direction = Input.get_axis("move_left","move_right")
-	
-	var current_speed = speed
-	if Input.is_action_pressed("run"):
-		current_speed = run_speed
-		
+	var direction = Input.get_axis("move_left", "move_right")
+
 	if Input.is_action_just_pressed("restart"):
 		die()
 
+	# Durante o dash, o resto da física não roda.
+	if handle_dash(direction, delta):
+		return
+
+	move_horizontal(direction, delta)
+	update_timers(delta)
+	handle_jump()
+	apply_gravity(delta)
+	update_animation(direction)
+	move_and_slide()
+
+# Começa e executa o dash. Devolve true enquanto o dash estiver em andamento.
+func handle_dash(direction, delta):
 	if Input.is_action_just_pressed("dash") and can_dash and dash_timer <= 0:
 		can_dash = false
-		dash_timer = dash_time 
+		dash_timer = dash_time
 		dash_direction = direction
 		if dash_direction == 0:
 			dash_direction = -1 if sprite.flip_h else 1
-		
+
 	if dash_timer > 0:
 		dash_timer -= delta
 		velocity.x = dash_direction * dash_speed
 		velocity.y = 0
 		move_and_slide()
-		return
-		
+		return true
+
+	return false
+
+# Corrida, aceleração, atrito e o travamento do wall jump
+func move_horizontal(direction, delta):
+	var current_speed = speed
+	if Input.is_action_pressed("run"):
+		current_speed = run_speed
+
 	var current_friction = friction
 	if not is_on_floor():
 		current_friction = air_friction
-		
-	# Peso de movimentação e animação
+
 	if wall_jump_lock > 0:
 		wall_jump_lock -= delta
 	elif direction != 0:
@@ -76,55 +97,53 @@ func _physics_process(delta):
 	else:
 		velocity.x = move_toward(velocity.x, 0, current_friction * delta)
 
+# Recarga do dash, Coyote Time e Jump Buffer
+func update_timers(delta):
 	if is_on_floor():
 		can_dash = true
-
-	# Coyote Time
-	if is_on_floor():
 		coyote_timer = coyote_time
 	else:
 		coyote_timer -= delta
-		
-	# Jump Buffer
+
 	if Input.is_action_just_pressed("jump"):
 		jump_buffer_timer = jump_buffer_time
 	else:
 		jump_buffer_timer -= delta
-		
-	# Configuração do pulo
+
+# Pulo normal, pulo curto e wall jump
+func handle_jump():
 	if jump_buffer_timer > 0 and coyote_timer > 0:
 		velocity.y = jump_velocity
 		coyote_timer = 0
 		jump_buffer_timer = 0
-		
-	# Configuração do pulo caso player solte antes
+
+	# Soltar o botão cedo encurta o pulo
 	if Input.is_action_just_released("jump") and velocity.y < 0:
 		velocity.y *= jump_cut
-	
-	# Configuração do Wall Jump
+
 	if Input.is_action_just_pressed("jump") and not is_on_floor() and is_on_wall():
 		velocity.y = jump_velocity
 		velocity.x = get_wall_normal().x * wall_jump_push
 		wall_jump_lock = wall_jump_lock_time
-		 
-	# Gravidade básica + fall multiplier para queda
+
+# Gravidade básica + fall multiplier na queda
+func apply_gravity(delta):
 	if not is_on_floor():
 		if velocity.y > 0:
 			velocity.y += gravity * fall_multiplier * delta
 		else:
 			velocity.y += gravity * delta
-	
+
+func update_animation(direction):
 	if not is_on_floor():
 		if velocity.y < 0:
 			sprite.play("jump")
 		else:
 			sprite.play("fall")
-	elif direction !=0	:
+	elif direction != 0:
 		sprite.play("walk")
-	else: 
+	else:
 		sprite.play("stop")
-	
-	move_and_slide()
 
 # Função para morrer
 func die():
@@ -136,7 +155,7 @@ func die():
 	dash_timer = 0
 	can_dash = true
 	wall_jump_lock = 0
-	
+
 # Função de checkpoint
 func set_checkpoint(new_position):
 	spawn_position = new_position
