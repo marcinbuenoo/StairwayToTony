@@ -19,7 +19,7 @@ You play as Tony, a dog who wakes up in a strange place after being hit by a str
 | Move left / right | `A` / `D` |
 | Jump (hold for a higher jump) | `Space` |
 | Run (hold while moving) | `Shift` |
-| Dash | `J` |
+| Dash | `J` in the air |
 | Wall jump | `Space` in the air, touching a wall |
 | Restart at the last checkpoint | `R` |
 
@@ -27,8 +27,8 @@ You play as Tony, a dog who wakes up in a strange place after being hit by a str
 
 - **Movement:** acceleration and friction on the ground, with a jump that is 3 tiles high.
 - **Run:** hold `Shift` for a higher top speed (160 instead of 100), with a separate, lower friction in the air.
-- **Dash:** `J` launches Tony for 0.15 s in the pressed direction (or the one he is facing), with no gravity or friction. One dash in the air, recharged when he touches the ground.
-- **Wall jump:** pressing jump in the air while touching a wall throws Tony up and away from it. Horizontal control is locked for 0.15 s so the push is not cancelled right away.
+- **Dash:** air only. `J` launches Tony for 0.15 s in the pressed direction (or the one he is facing), with no gravity or friction. One dash per jump, recharged when he touches the ground. Starting a dash cancels any remaining coyote time and wall jump lock.
+- **Wall jump:** pressing jump in the air while touching a wall throws Tony up and away from it. Horizontal control is locked for 0.15 s so the push is not cancelled right away. It uses the jump buffer, so a press just before touching the wall (or near the end of a dash) still counts.
 - **Precise jump:** variable height (release early for a short jump), coyote time (0.1 s), jump buffer (0.1 s) and faster falling than rising.
 - **Death and checkpoints:** spikes kill Tony, `R` restarts, and a checkpoint updates the return point.
 - **Animations by state:** stop, walk, jump and fall. Jump and fall already have their own frames. Stop and walk still use the first sprites.
@@ -47,7 +47,7 @@ You play as Tony, a dog who wakes up in a strange place after being hit by a str
 |       |-- enviroment/
 |       |-- ui/
 |-- scenes/
-|   |-- player/           Player scene and script (movement, jump, death)
+|   |-- player/           Player scene and script (movement, jump, dash, wall jump, death)
 |   |-- hazards/          Spike
 |   |-- checkpoint/       Checkpoint
 |   |-- teste.tscn        Test level
