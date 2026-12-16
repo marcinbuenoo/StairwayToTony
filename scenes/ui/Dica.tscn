@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bgcbkkmu13lvu"]
+
+[ext_resource type="Script" uid="uid://0mfhj7h3ao4o" path="res://scenes/ui/dica.gd" id="1_tcgux"]
+[ext_resource type="FontFile" uid="uid://d0feicq6fap18" path="res://assets/fonts/m5x7.ttf" id="2_prjs6"]
+
+[node name="Dica" type="Node2D" unique_id=305336444]
+script = ExtResource("1_tcgux")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=163568031]
+offset_right = 1.0
+offset_bottom = 13.0
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=1557181532]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_prjs6")
+theme_override_font_sizes/font_size = 16
