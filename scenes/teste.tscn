@@ -186,7 +186,7 @@ position = Vector2(895, -32)
 position = Vector2(1448, -128)
 
 [node name="Dica" parent="." unique_id=305336444 instance=ExtResource("5_8cswh")]
-position = Vector2(-217, -52)
+position = Vector2(-276, -52)
 texto = "Para andar utilize as teclas 'A' e 'D' e para correr utilize 'Shift'"
 
 [node name="Dica2" parent="." unique_id=2060624213 instance=ExtResource("5_8cswh")]
