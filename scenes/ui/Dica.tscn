@@ -1,7 +1,19 @@
 [gd_scene format=3 uid="uid://bgcbkkmu13lvu"]
 
 [ext_resource type="Script" uid="uid://0mfhj7h3ao4o" path="res://scenes/ui/dica.gd" id="1_tcgux"]
+[ext_resource type="Texture2D" uid="uid://bl0hy76xwd68i" path="res://assets/sprites/ui/molduraTexto.png" id="2_1x4y1"]
 [ext_resource type="FontFile" uid="uid://d0feicq6fap18" path="res://assets/fonts/m5x7.ttf" id="2_prjs6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_60xyq"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("2_1x4y1")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
 
 [node name="Dica" type="Node2D" unique_id=305336444]
 script = ExtResource("1_tcgux")
@@ -9,8 +21,10 @@ script = ExtResource("1_tcgux")
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=163568031]
 offset_right = 1.0
 offset_bottom = 13.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_60xyq")
 
 [node name="Label" type="Label" parent="PanelContainer" unique_id=1557181532]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_prjs6")
 theme_override_font_sizes/font_size = 16
