@@ -29,8 +29,10 @@ var dash_timer = 0.0
 var can_dash = true
 
 # Variáveis do Wall Jump
-@export var wall_jump_push = 150
-@export var wall_jump_lock_time = 0.15
+@export var wall_jump_boost = 1.15
+@export var wall_jump_push = 110
+@export var wall_jump_lock_time = 0.3
+@export var wall_jump_hold_push = 220
 var wall_jump_lock = 0.0
 
 # Posição de retorno ao morrer
@@ -95,6 +97,12 @@ func move_horizontal(direction, delta):
 
 	if wall_jump_lock > 0:
 		wall_jump_lock -= delta
+		if is_on_wall():
+			wall_jump_lock = 0
+		elif Input.is_action_pressed("jump"):
+			velocity.x = move_toward(velocity.x, sign(velocity.x) * wall_jump_hold_push, acceleration * delta)
+		else:
+			wall_jump_lock = min(wall_jump_lock, 0.1)
 	elif direction != 0:
 		velocity.x = move_toward(velocity.x, current_speed * direction, acceleration * delta)
 		sprite.flip_h = direction < 0
@@ -127,10 +135,11 @@ func handle_jump():
 		velocity.y *= jump_cut
 
 	if jump_buffer_timer > 0 and not is_on_floor() and is_on_wall():
-		velocity.y = jump_velocity
+		velocity.y = jump_velocity * wall_jump_boost
 		velocity.x = get_wall_normal().x * wall_jump_push
 		wall_jump_lock = wall_jump_lock_time
 		jump_buffer_timer = 0
+		sprite.flip_h = velocity.x < 0
 
 # Gravidade básica + fall multiplier na queda
 func apply_gravity(delta):
