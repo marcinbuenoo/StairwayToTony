@@ -55,6 +55,7 @@ animations = [{
 size = Vector2(25, 22)
 
 [node name="player" type="CharacterBody2D" unique_id=274505616]
+z_index = 1
 script = ExtResource("1_83hs8")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1046567655]

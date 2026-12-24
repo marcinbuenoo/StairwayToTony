@@ -38,6 +38,9 @@ var wall_jump_lock = 0.0
 # Posição de retorno ao morrer
 var spawn_position = Vector2.ZERO
 
+# Fica true quando o Tony chega ao fim da fase
+var finished = false
+
 # O @onready calcula o valor depois que a cena carrega e os números do Inspetor já estão aplicados.
 @onready var gravity = 2 * jump_height / (time_to_apex * time_to_apex)
 @onready var jump_velocity = -2 * jump_height / time_to_apex
@@ -47,6 +50,16 @@ func _ready():
 	spawn_position = global_position
 
 func _physics_process(delta):
+	if finished:
+		if Input.is_action_just_pressed("restart"):
+			get_tree().reload_current_scene()
+			return
+		velocity.x = 0
+		apply_gravity(delta)
+		update_animation(0)
+		move_and_slide()
+		return
+	
 	var direction = Input.get_axis("move_left", "move_right")
 
 	if Input.is_action_just_pressed("restart"):
@@ -174,3 +187,7 @@ func die():
 # Função de checkpoint
 func set_checkpoint(new_position):
 	spawn_position = new_position
+	
+# Função de fim da fase
+func finish_level():
+	finished = true
