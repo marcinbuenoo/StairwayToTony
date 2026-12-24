@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://bl0hy76xwd68i" path="res://assets/sprites/ui/molduraTexto.png" id="2_1x4y1"]
 [ext_resource type="FontFile" uid="uid://d0feicq6fap18" path="res://assets/fonts/m5x7.ttf" id="2_prjs6"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_c3xxp"]
+light_mode = 1
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_60xyq"]
 content_margin_left = 6.0
 content_margin_top = 6.0
@@ -16,6 +19,7 @@ texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 
 [node name="Dica" type="Node2D" unique_id=305336444]
+material = SubResource("CanvasItemMaterial_c3xxp")
 script = ExtResource("1_tcgux")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=163568031]
