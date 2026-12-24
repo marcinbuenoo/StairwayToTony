@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bhtroeq8u7c3n" path="res://scenes/hazards/Spike.tscn" id="3_3r2dd"]
 [ext_resource type="PackedScene" uid="uid://crpemjmxxy4dm" path="res://scenes/checkpoint/Checkpoint.tscn" id="4_dp01m"]
 [ext_resource type="PackedScene" uid="uid://bgcbkkmu13lvu" path="res://scenes/ui/Dica.tscn" id="5_8cswh"]
+[ext_resource type="PackedScene" uid="uid://b3743t3qmlpy" path="res://scenes/goals/chegada.tscn" id="6_6cgey"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3r2dd"]
 texture = ExtResource("2_2gqm3")
@@ -201,3 +202,6 @@ texto = "Para dar um dash pule e depois clique 'J'"
 position = Vector2(923, -88)
 texto = "Pular repetidamente entre
 paredes permite wall jump"
+
+[node name="Chegada" parent="." unique_id=1083213494 instance=ExtResource("6_6cgey")]
+position = Vector2(2321, -400)

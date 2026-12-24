@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b3743t3qmlpy"]
+
+[ext_resource type="Script" uid="uid://cg0iew2k786cq" path="res://scenes/goals/chegada.gd" id="1_1sqid"]
+[ext_resource type="PackedScene" uid="uid://bgcbkkmu13lvu" path="res://scenes/ui/Dica.tscn" id="2_2qhwi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_outmg"]
+size = Vector2(16, 32)
+
+[node name="Chegada" type="Area2D" unique_id=1083213494]
+script = ExtResource("1_1sqid")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=299219057]
+offset_right = 16.0
+offset_bottom = 32.0
+color = Color(1, 1, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1850844481]
+position = Vector2(8, 16)
+shape = SubResource("RectangleShape2D_outmg")
+
+[node name="Dica" parent="." unique_id=305336444 instance=ExtResource("2_2qhwi")]
+position = Vector2(-50, -52)
+texto = "Fim da fase!
+'R' para recomeçar"
