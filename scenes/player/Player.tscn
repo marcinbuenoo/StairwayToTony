@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://dm6rrngrgijqe" path="res://assets/sprites/player/tony02.png" id="3_tpg5x"]
 [ext_resource type="Texture2D" uid="uid://i3djwhhbq8vc" path="res://assets/sprites/player/tony03.png" id="4_c3xxp"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_c3xxp"]
+light_mode = 1
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_5fe0u"]
 animations = [{
 "frames": [{
@@ -54,8 +57,20 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g3uv6"]
 size = Vector2(25, 22)
 
+[sub_resource type="Gradient" id="Gradient_c3xxp"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xl3ia"]
+gradient = SubResource("Gradient_c3xxp")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="player" type="CharacterBody2D" unique_id=274505616]
 z_index = 1
+material = SubResource("CanvasItemMaterial_c3xxp")
 script = ExtResource("1_83hs8")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1046567655]
@@ -69,3 +84,8 @@ position = Vector2(0.5, 5)
 shape = SubResource("RectangleShape2D_g3uv6")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=278743252]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=43504666]
+color = Color(1, 0.8862745, 0.6901961, 1)
+energy = 0.6
+texture = SubResource("GradientTexture2D_xl3ia")
