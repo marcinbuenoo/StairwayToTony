@@ -203,21 +203,22 @@ position = Vector2(1448, -128)
 position = Vector2(1732, -128)
 
 [node name="Dica" parent="." unique_id=305336444 instance=ExtResource("5_gcm0q")]
-position = Vector2(-276, -52)
-texto = "Para andar utilize as teclas 'A' e 'D' e para correr utilize 'Shift'"
+position = Vector2(-194, -68)
+texto = "Andar: A e D, ou analógico
+Correr: segure Shift ou RB"
 
 [node name="Dica2" parent="." unique_id=2060624213 instance=ExtResource("5_gcm0q")]
 position = Vector2(139, -52)
-texto = "Para pular utilize 'Space'"
+texto = "Pular: Espaço ou A"
 
 [node name="Dica3" parent="." unique_id=457976909 instance=ExtResource("5_gcm0q")]
-position = Vector2(426, -52)
-texto = "Para dar um dash pule e depois clique 'J'"
+position = Vector2(447, -52)
+texto = "No ar, dash: J ou X"
 
 [node name="Dica4" parent="." unique_id=1346299846 instance=ExtResource("5_gcm0q")]
 position = Vector2(923, -88)
-texto = "Pular repetidamente entre
-paredes permite wall jump"
+texto = "Pule de parede em parede
+para subir"
 
 [node name="Chegada" parent="." unique_id=1083213494 instance=ExtResource("6_ipp1d")]
 position = Vector2(2321, -400)
