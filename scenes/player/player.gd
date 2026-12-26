@@ -60,7 +60,7 @@ func _physics_process(delta):
 		move_and_slide()
 		return
 	
-	var direction = Input.get_axis("move_left", "move_right")
+	var direction = sign(Input.get_axis("move_left", "move_right"))
 
 	if Input.is_action_just_pressed("restart"):
 		die()

@@ -19,6 +19,6 @@ position = Vector2(8, 16)
 shape = SubResource("RectangleShape2D_outmg")
 
 [node name="Dica" parent="." unique_id=305336444 instance=ExtResource("2_2qhwi")]
-position = Vector2(-50, -52)
+position = Vector2(-54, -52)
 texto = "Fim da fase!
-'R' para recomeçar"
+Recomeçar: R ou View"
