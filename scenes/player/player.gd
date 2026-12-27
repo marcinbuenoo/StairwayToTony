@@ -153,6 +153,8 @@ func handle_jump():
 		wall_jump_lock = wall_jump_lock_time
 		jump_buffer_timer = 0
 		sprite.flip_h = velocity.x < 0
+		sprite.play("jump")
+		sprite.frame = 1
 
 # Gravidade básica + fall multiplier na queda
 func apply_gravity(delta):
@@ -165,7 +167,8 @@ func apply_gravity(delta):
 func update_animation(direction):
 	if not is_on_floor():
 		if velocity.y < 0:
-			sprite.play("jump")
+			if sprite.animation != "jump":
+				sprite.play("jump")
 		else:
 			sprite.play("fall")
 	elif direction != 0:
