@@ -165,6 +165,7 @@ func apply_gravity(delta):
 			velocity.y += gravity * delta
 
 func update_animation(direction):
+	sprite.speed_scale = 1.0
 	if not is_on_floor():
 		if velocity.y < 0:
 			if sprite.animation != "jump":
@@ -173,6 +174,7 @@ func update_animation(direction):
 			sprite.play("fall")
 	elif direction != 0:
 		sprite.play("walk")
+		sprite.speed_scale = abs(velocity.x) / speed
 	else:
 		sprite.play("stop")
 
