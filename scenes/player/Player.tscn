@@ -4,8 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://crnhbdvi7nup1" path="res://assets/sprites/player/tony01.png" id="2_524rm"]
 [ext_resource type="Texture2D" uid="uid://qjipsm805238" path="res://assets/sprites/player/tony_fall.png" id="2_c3xxp"]
 [ext_resource type="Texture2D" uid="uid://uw5sj516ukv" path="res://assets/sprites/player/tony_jump.png" id="3_c3xxp"]
+[ext_resource type="Texture2D" uid="uid://bqame3shh6y5a" path="res://assets/sprites/player/tony_crouch.png" id="3_npwbq"]
 [ext_resource type="Texture2D" uid="uid://dm6rrngrgijqe" path="res://assets/sprites/player/tony02.png" id="3_tpg5x"]
 [ext_resource type="Texture2D" uid="uid://i3djwhhbq8vc" path="res://assets/sprites/player/tony03.png" id="4_c3xxp"]
+[ext_resource type="Texture2D" uid="uid://b45uusl5at40w" path="res://assets/sprites/player/tony_walk2.png" id="7_v42im"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_c3xxp"]
 light_mode = 1
@@ -22,11 +24,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("3_npwbq")
+}, {
+"duration": 1.0,
 "texture": ExtResource("3_c3xxp")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"jump",
-"speed": 5.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -41,17 +46,17 @@ animations = [{
 "texture": ExtResource("3_tpg5x")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_c3xxp")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_tpg5x")
+"texture": ExtResource("7_v42im")
 }, {
 "duration": 1.0,
 "texture": ExtResource("4_c3xxp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_v42im")
 }],
 "loop": 1,
 "name": &"walk",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g3uv6"]
@@ -77,7 +82,7 @@ script = ExtResource("1_83hs8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=1821098767]
 sprite_frames = SubResource("SpriteFrames_5fe0u")
-animation = &"fall"
+animation = &"walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1110654690]
 position = Vector2(0.5, 5)
