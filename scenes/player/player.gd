@@ -34,6 +34,7 @@ var can_dash = true
 @export var wall_jump_lock_time = 0.3
 @export var wall_jump_hold_push = 220
 var wall_jump_lock = 0.0
+var last_wall_side = 0
 
 # Posição de retorno ao morrer
 var spawn_position = Vector2.ZERO
@@ -126,6 +127,7 @@ func move_horizontal(direction, delta):
 func update_timers(delta):
 	if is_on_floor():
 		can_dash = true
+		last_wall_side = 0
 		coyote_timer = coyote_time
 	else:
 		coyote_timer -= delta
@@ -146,8 +148,8 @@ func handle_jump():
 	# Soltar o botão cedo encurta o pulo
 	if Input.is_action_just_released("jump") and velocity.y < 0:
 		velocity.y *= jump_cut
-
-	if jump_buffer_timer > 0 and not is_on_floor() and is_on_wall():
+	
+	if jump_buffer_timer > 0 and not is_on_floor() and is_on_wall() and sign(get_wall_normal().x) != last_wall_side:
 		velocity.y = jump_velocity * wall_jump_boost
 		velocity.x = get_wall_normal().x * wall_jump_push
 		wall_jump_lock = wall_jump_lock_time
@@ -155,6 +157,8 @@ func handle_jump():
 		sprite.flip_h = velocity.x < 0
 		sprite.play("jump")
 		sprite.frame = 1
+		# Guarda a última parede do wall jump
+		last_wall_side = sign(get_wall_normal().x)
 
 # Gravidade básica + fall multiplier na queda
 func apply_gravity(delta):
@@ -165,7 +169,7 @@ func apply_gravity(delta):
 			velocity.y += gravity * delta
 
 func update_animation(direction):
-	sprite.speed_scale = 1.0
+	sprite.speed_scale = 1.0 
 	if not is_on_floor():
 		if velocity.y < 0:
 			if sprite.animation != "jump":
@@ -187,6 +191,7 @@ func die():
 	sprite.flip_h = false
 	dash_timer = 0
 	can_dash = true
+	last_wall_side = 0
 	wall_jump_lock = 0
 
 # Função de checkpoint
