@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dm6rrngrgijqe" path="res://assets/sprites/player/tony02.png" id="3_tpg5x"]
 [ext_resource type="Texture2D" uid="uid://i3djwhhbq8vc" path="res://assets/sprites/player/tony03.png" id="4_c3xxp"]
 [ext_resource type="Texture2D" uid="uid://b45uusl5at40w" path="res://assets/sprites/player/tony_walk2.png" id="7_v42im"]
+[ext_resource type="Texture2D" uid="uid://w7r5cfsunnlp" path="res://assets/sprites/player/tony_walk4.png" id="9_pn6s4"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_c3xxp"]
 light_mode = 1
@@ -52,7 +53,7 @@ animations = [{
 "texture": ExtResource("4_c3xxp")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_v42im")
+"texture": ExtResource("9_pn6s4")
 }],
 "loop": 1,
 "name": &"walk",
